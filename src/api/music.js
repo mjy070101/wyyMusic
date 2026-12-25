@@ -1,11 +1,15 @@
 /**
  * 网易云音乐接口封装
- * 通过 vite.config.js 中的 /api 代理请求本地 NeteaseCloudMusicApi 服务（http://localhost:3000）
+ * 本地开发：通过 vite.config.js 中的 /api 代理请求本机 NeteaseCloudMusicApi（http://localhost:3000）
+ * 线上部署：构建时通过环境变量 VITE_API_BASE 指向公网部署的 NeteaseCloudMusicApi 地址
  */
+
+// 接口基地址，未配置环境变量时使用本地代理
+const API_BASE = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
 
 // 统一请求方法
 async function request(url, options) {
-  const res = await fetch(`/api${url}`, options)
+  const res = await fetch(`${API_BASE}${url}`, options)
   if (!res.ok) throw new Error(`接口请求失败：${res.status}`)
   return res.json()
 }
